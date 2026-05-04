@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IFR | Actividad de Ciencias Sociales</title>
+  <link rel="icon" href="https://i.postimg.cc/G8VMfXhR/274744310_104329305530428_353308199971240379_n.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ifr-blue: #1C1E5A;
+      --ifr-blue-dark: #14143A;
+      --ifr-blue-secondary: #2B2F8F;
+      --ifr-green: #2CE51E;
+      --white: #FFFFFF;
+      --bg-light: #F8FAFC;
+      --card: #FFFFFF;
+      --text-main: #1C1E5A;
+      --text-body: #334155;
+      --muted: #64748B;
+      --border-line: #E5E7EB;
+      --feedback-red: #EF4444;
+      --shadow-strong: 0 26px 64px rgba(20, 20, 58, 0.22);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 10% 4%, rgba(44, 229, 30, 0.14), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(43, 47, 143, 0.16), transparent 30%),
+        linear-gradient(135deg, var(--bg-light) 0%, var(--white) 48%, #EEF2FF 100%);
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(28, 30, 90, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28, 30, 90, 0.03) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--ifr-blue-dark) 0%, var(--ifr-blue) 58%, var(--ifr-blue-secondary) 100%);
+      color: var(--white);
+      padding: clamp(22px, 4vw, 38px);
+      box-shadow: var(--shadow-strong);
+      animation: reveal 0.7s ease both;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      right: -110px;
+      bottom: -130px;
+      background: rgba(44, 229, 30, 0.18);
+      box-shadow: 0 0 74px rgba(44, 229, 30, 0.24);
+      animation: floatGlow 6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 210px;
+      height: 210px;
+      left: 58%;
+      top: -92px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      animation: floatGlow 8s ease-in-out infinite reverse;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 900;
+      letter-spacing: 0.035em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .school-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid var(--ifr-green);
+      background: var(--white);
+      box-shadow: 0 0 0 7px rgba(44, 229, 30, 0.12), 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--white);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+    }
+
+    .tag::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ifr-green);
+      box-shadow: 0 0 0 5px rgba(44, 229, 30, 0.16);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 28px 0 0;
+      font-size: clamp(1.8rem, 4vw, 3.45rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      max-width: 920px;
+    }
+
+    .instruction-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .instruction-card {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: center;
+      min-height: 92px;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .instruction-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(44, 229, 30, 0.42);
+      box-shadow: 0 0 0 5px rgba(44, 229, 30, 0.08);
+    }
+
+    .instruction-number {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--ifr-green);
+      color: var(--ifr-blue-dark);
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: 0 0 0 7px rgba(44, 229, 30, 0.12);
+    }
+
+    .instruction-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .section {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(28, 30, 90, 0.10);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(20, 20, 58, 0.08);
+      overflow: hidden;
+      animation: reveal 0.65s ease both;
+      scroll-margin-top: 24px;
+    }
+
+    .section:hover {
+      box-shadow: 0 18px 44px rgba(20, 20, 58, 0.12);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      background:
+        linear-gradient(90deg, rgba(28, 30, 90, 0.09), rgba(43, 47, 143, 0.05)),
+        var(--white);
+      border-bottom: 1px solid rgba(28, 30, 90, 0.10);
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--ifr-blue);
+      font-size: clamp(1.18rem, 2vw, 1.75rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-badge {
+      white-space: nowrap;
+      background: var(--ifr-blue);
+      color: var(--white);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 5px rgba(43, 47, 143, 0.08);
+    }
+
+    .section-body {
+      padding: 22px;
+    }
+
+    .compact-note {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: rgba(44, 229, 30, 0.08);
+      border: 1px solid rgba(44, 229, 30, 0.28);
+      border-left: 8px solid var(--ifr-green);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .compact-note strong {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: var(--ifr-green);
+      color: var(--ifr-blue-dark);
+      font-weight: 900;
+    }
+
+    .compact-note p {
+      margin: 0;
+      color: var(--text-body);
+      font-weight: 650;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border-line);
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 860px;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      border-right: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      vertical-align: middle;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: var(--ifr-blue);
+      color: var(--white);
+      font-weight: 900;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: 0;
+    }
+
+    td.number,
+    th.number {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .student-name {
+      font-weight: 900;
+      color: var(--ifr-blue);
+    }
+
+    .hint {
+      color: var(--text-body);
+      font-size: 0.93rem;
+      margin: 0 0 16px;
+    }
+
+    .data-cards {
+      display: none;
+      gap: 12px;
+    }
+
+    .data-card {
+      border: 1px solid rgba(28, 30, 90, 0.12);
+      border-radius: 20px;
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(20, 20, 58, 0.07);
+    }
+
+    .data-card h3 {
+      margin: 0;
+      padding: 13px 15px;
+      background: var(--ifr-blue);
+      color: var(--white);
+      font-size: 1.05rem;
+    }
+
+    .facts {
+      display: grid;
+      gap: 9px;
+      padding: 14px;
+    }
+
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-line);
+    }
+
+    .fact:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .fact span:first-child {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .fact span:last-child {
+      color: var(--text-main);
+      font-weight: 850;
+      text-align: right;
+    }
+
+    .matrix-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .matrix-header,
+    .matrix-row {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .matrix-header {
+      grid-template-columns: minmax(260px, 1fr) repeat(4, 96px);
+    }
+
+    .matrix-header {
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .matrix-row {
+      padding: 10px;
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      background: var(--white);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .matrix-row:hover {
+      transform: translateY(-2px);
+      border-color: rgba(43, 47, 143, 0.22);
+      box-shadow: 0 12px 28px rgba(20, 20, 58, 0.09);
+    }
+
+    .aspect {
+      font-weight: 800;
+      color: var(--text-body);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 96px);
+      gap: 8px;
+    }
+
+    .toggle-cell {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 14px;
+      background: var(--bg-light);
+      color: #64748B;
+      font-size: 1.18rem;
+      font-weight: 900;
+      cursor: pointer;
+      border: 1px solid var(--border-line);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .toggle-cell:hover {
+      transform: translateY(-1px) scale(1.02);
+      background: #EEF2FF;
+      border-color: rgba(43, 47, 143, 0.25);
+    }
+
+    .toggle-cell.good {
+      background: rgba(44, 229, 30, 0.16);
+      color: var(--ifr-blue-dark);
+      border-color: rgba(44, 229, 30, 0.60);
+      box-shadow: 0 0 0 5px rgba(44, 229, 30, 0.10);
+    }
+
+    .toggle-cell.bad {
+      background: rgba(239, 68, 68, 0.10);
+      color: var(--feedback-red);
+      border-color: rgba(239, 68, 68, 0.32);
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .score-card {
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      background: var(--white);
+      padding: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .score-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(20, 20, 58, 0.08);
+    }
+
+    .score-card strong {
+      display: block;
+      color: var(--ifr-blue);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .score-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-body);
+      font-weight: 800;
+    }
+
+    .questions {
+      display: grid;
+      gap: 16px;
+    }
+
+    .question-card {
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      padding: 16px;
+      background: var(--white);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .question-card:focus-within,
+    .question-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(43, 47, 143, 0.25);
+      box-shadow: 0 14px 30px rgba(20, 20, 58, 0.08);
+    }
+
+    .question-card label {
+      display: block;
+      color: var(--ifr-blue-dark);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 10px;
+    }
+
+    .answer-feedback {
+      display: none;
+      margin-top: 10px;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-line);
+      background: #FBFCFE;
+      color: var(--text-body);
+      font-weight: 760;
+    }
+
+    .answer-feedback.show {
+      display: block;
+    }
+
+    .answer-feedback strong {
+      display: block;
+      color: var(--ifr-blue-dark);
+      margin-bottom: 4px;
+      font-weight: 900;
+    }
+
+    .answer-feedback.correct {
+      border-color: rgba(44, 229, 30, 0.55);
+      background: rgba(44, 229, 30, 0.08);
+      box-shadow: 0 0 0 4px rgba(44, 229, 30, 0.08);
+    }
+
+    .answer-feedback.close {
+      border-color: rgba(43, 47, 143, 0.30);
+      background: #EEF2FF;
+    }
+
+    .answer-feedback.incorrect {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .answer-feedback.pending {
+      border-color: rgba(28, 30, 90, 0.18);
+      background: #FBFCFE;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 84px;
+      resize: vertical;
+      border: 1px solid var(--border-line);
+      border-radius: 15px;
+      padding: 12px 14px;
+      font: inherit;
+      background: #FBFCFE;
+      color: var(--text-body);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    textarea:focus,
+    input:focus {
+      border-color: var(--ifr-blue-secondary);
+      box-shadow: 0 0 0 4px rgba(43, 47, 143, 0.14);
+      background: var(--white);
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .concept {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      padding: 12px;
+      background: #FBFCFE;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 52px;
+      color: var(--text-body);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .concept:hover {
+      transform: translateY(-2px);
+      border-color: rgba(44, 229, 30, 0.45);
+      background: rgba(44, 229, 30, 0.07);
+    }
+
+    .concept input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ifr-blue);
+    }
+
+    .formula {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: rgba(44, 229, 30, 0.08);
+      border: 1px solid rgba(44, 229, 30, 0.32);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 0 0 16px;
+      font-weight: 900;
+      color: var(--ifr-blue-dark);
+    }
+
+    .calc-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .calc-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.2fr;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      background: var(--white);
+      padding: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .calc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(20, 20, 58, 0.08);
+    }
+
+    .calc-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .calc-value {
+      font-weight: 900;
+      color: var(--ifr-blue);
+    }
+
+    .calc-card input {
+      width: 100%;
+      min-width: 110px;
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 10px;
+      font: inherit;
+      text-align: right;
+      background: #FBFCFE;
+      color: var(--text-body);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .calc-card.correct {
+      border-color: rgba(44, 229, 30, 0.55);
+      box-shadow: 0 0 0 5px rgba(44, 229, 30, 0.08);
+    }
+
+    .calc-card.incorrect {
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .calc-card.pending {
+      border-color: rgba(28, 30, 90, 0.16);
+    }
+
+    .calc-feedback {
+      display: none;
+      grid-column: 1 / -1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 780;
+      color: var(--text-body);
+      border: 1px solid var(--border-line);
+      background: #FBFCFE;
+    }
+
+    .calc-feedback.show {
+      display: block;
+    }
+
+    .calc-feedback strong {
+      display: block;
+      color: var(--ifr-blue-dark);
+      margin-bottom: 3px;
+      font-weight: 900;
+    }
+
+    .calc-feedback.correct {
+      border-color: rgba(44, 229, 30, 0.55);
+      background: rgba(44, 229, 30, 0.08);
+    }
+
+    .calc-feedback.incorrect {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .calc-feedback.pending {
+      border-color: rgba(28, 30, 90, 0.18);
+      background: #FBFCFE;
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-weight: 850;
+      color: var(--text-body);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    button.action {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 900;
+      cursor: pointer;
+      background: var(--ifr-blue);
+      color: var(--white);
+      box-shadow: 0 8px 18px rgba(28, 30, 90, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    button.action:hover {
+      transform: translateY(-2px);
+      background: var(--ifr-blue-secondary);
+      box-shadow: 0 12px 24px rgba(28, 30, 90, 0.22);
+    }
+
+    button.action.secondary {
+      background: var(--white);
+      color: var(--ifr-blue);
+      border: 1px solid rgba(28, 30, 90, 0.22);
+      box-shadow: none;
+    }
+
+    button.action.mini {
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 14px rgba(28, 30, 90, 0.14);
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--ifr-blue-dark);
+      color: var(--white);
+      border: 1px solid rgba(44, 229, 30, 0.36);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-strong);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      font-weight: 800;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      color: var(--text-body);
+      font-size: 0.92rem;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -12px, 0) scale(1.04); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(44, 229, 30, 0.16); }
+      50% { box-shadow: 0 0 0 9px rgba(44, 229, 30, 0.07); }
+    }
+
+    @media (max-width: 980px) {
+      .instruction-grid,
+      .summary-cards,
+      .concept-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .matrix-header {
+        display: none;
+      }
+
+      .matrix-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .toggle-cell::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.66rem;
+        font-weight: 900;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+
+      .calc-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        width: min(100% - 18px, 1180px);
+        padding-top: 10px;
+      }
+
+      .hero,
+      .section-body,
+      .section-head {
+        padding: 18px;
+      }
+
+      .brand {
+        align-items: center;
+      }
+
+      .school-logo {
+        width: 50px;
+        height: 50px;
+      }
+
+      .instruction-grid,
+      .summary-cards,
+      .concept-grid,
+      .calc-card {
+        grid-template-columns: 1fr;
+      }
+
+      .instruction-card {
+        min-height: auto;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-badge {
+        white-space: normal;
+      }
+
+      .desktop-table {
+        display: none;
+      }
+
+      .data-cards {
+        display: grid;
+      }
+
+      .choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media print {
+      body { background: white; }
+      body::before,
+      .btn-row,
+      .summary-cards,
+      .toast { display: none; }
+      .app { width: 100%; padding: 0; }
+      .hero,
+      .section { box-shadow: none; }
+      textarea,
+      input { border: 1px solid #999; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <img
+            src="https://i.postimg.cc/G8VMfXhR/274744310_104329305530428_353308199971240379_n.jpg"
+            alt="Escudo IFR"
+            class="school-logo"
+          />
+          <span>Instituto Fernando Ramírez</span>
+        </div>
+        <div class="tag">Actividad interactiva · Introducción a las Ciencias Sociales</div>
+      </div>
+
+      <h1>Radiografía social y económica de estudiantes del mismo bachillerato</h1>
+
+      <div class="instruction-grid" aria-label="Instrucciones de uso">
+        <article class="instruction-card">
+          <span class="instruction-number">1</span>
+          <p>Revisa los datos de cada estudiante.</p>
+        </article>
+        <article class="instruction-card">
+          <span class="instruction-number">2</span>
+          <p>Marca ✓ si hay ventaja o ✗ si hay desventaja.</p>
+        </article>
+        <article class="instruction-card">
+          <span class="instruction-number">3</span>
+          <p>Responde las 5 preguntas de análisis.</p>
+        </article>
+        <article class="instruction-card">
+          <span class="instruction-number">4</span>
+          <p>Calcula y verifica el gasto mensual de transporte.</p>
+        </article>
+      </div>
+    </header>
+
+    <section class="section" id="datos" aria-labelledby="datos-title">
+      <div class="section-head">
+        <h2 class="section-title" id="datos-title">Datos del caso</h2>
+        <span class="section-badge">Tabla 1</span>
+      </div>
+      <div class="section-body">
+        <div class="compact-note">
+          <strong>i</strong>
+          <p>Compara a cuatro estudiantes del mismo bachillerato. El punto es observar si todos estudian con las mismas condiciones.</p>
+        </div>
+
+        <div class="table-wrap desktop-table">
+          <table aria-label="Datos del caso">
+            <thead>
+              <tr>
+                <th>Estudiante</th>
+                <th class="number">Ingreso familiar mensual</th>
+                <th>Tipo de empleo principal en la familia</th>
+                <th>Vivienda</th>
+                <th class="number">Personas en casa</th>
+                <th>Acceso a internet</th>
+                <th>Equipo para tareas</th>
+                <th>Tiempo de traslado diario</th>
+                <th>Trabaja además de estudiar</th>
+                <th>Horas libres para estudiar al día</th>
+                <th class="number">Gasto semanal en transporte</th>
+                <th class="number">Promedio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="student-name">Ana</td>
+                <td class="number">$28,000</td>
+                <td>Empleo formal con prestaciones</td>
+                <td>Propia</td>
+                <td class="number">4</td>
+                <td>Internet fijo</td>
+                <td>Laptop propia</td>
+                <td>30 minutos</td>
+                <td>No</td>
+                <td>3.5 horas</td>
+                <td class="number">$80</td>
+                <td class="number">9.1</td>
+              </tr>
+              <tr>
+                <td class="student-name">Luis</td>
+                <td class="number">$9,500</td>
+                <td>Trabajo informal por ventas</td>
+                <td>Rentada</td>
+                <td class="number">6</td>
+                <td>Datos móviles compartidos</td>
+                <td>Celular compartido</td>
+                <td>2 horas</td>
+                <td>Sí</td>
+                <td>1 hora</td>
+                <td class="number">$220</td>
+                <td class="number">7.4</td>
+              </tr>
+              <tr>
+                <td class="student-name">Mariana</td>
+                <td class="number">$16,000</td>
+                <td>Empleo formal sin muchas prestaciones</td>
+                <td>Rentada</td>
+                <td class="number">5</td>
+                <td>Internet fijo básico</td>
+                <td>Celular propio</td>
+                <td>1 hora</td>
+                <td>No</td>
+                <td>2 horas</td>
+                <td class="number">$140</td>
+                <td class="number">8.2</td>
+              </tr>
+              <tr>
+                <td class="student-name">Diego</td>
+                <td class="number">$7,800</td>
+                <td>Trabajo eventual</td>
+                <td>Prestada con familiares</td>
+                <td class="number">7</td>
+                <td>Sin internet fijo</td>
+                <td>Celular de familiar</td>
+                <td>1 hora 40 minutos</td>
+                <td>Sí</td>
+                <td>45 minutos</td>
+                <td class="number">$180</td>
+                <td class="number">7.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="data-cards" aria-label="Datos del caso en tarjetas móviles">
+          <article class="data-card">
+            <h3>Ana</h3>
+            <div class="facts">
+              <div class="fact"><span>Ingreso</span><span>$28,000</span></div>
+              <div class="fact"><span>Empleo familiar</span><span>Formal con prestaciones</span></div>
+              <div class="fact"><span>Vivienda</span><span>Propia</span></div>
+              <div class="fact"><span>Internet/equipo</span><span>Fijo · laptop propia</span></div>
+              <div class="fact"><span>Traslado</span><span>30 minutos</span></div>
+              <div class="fact"><span>Estudia/trabaja</span><span>No trabaja</span></div>
+              <div class="fact"><span>Tiempo libre</span><span>3.5 horas</span></div>
+              <div class="fact"><span>Transporte</span><span>$80 semanal</span></div>
+              <div class="fact"><span>Promedio</span><span>9.1</span></div>
+            </div>
+          </article>
+          <article class="data-card">
+            <h3>Luis</h3>
+            <div class="facts">
+              <div class="fact"><span>Ingreso</span><span>$9,500</span></div>
+              <div class="fact"><span>Empleo familiar</span><span>Informal por ventas</span></div>
+              <div class="fact"><span>Vivienda</span><span>Rentada</span></div>
+              <div class="fact"><span>Internet/equipo</span><span>Datos móviles · celular compartido</span></div>
+              <div class="fact"><span>Traslado</span><span>2 horas</span></div>
+              <div class="fact"><span>Estudia/trabaja</span><span>Sí trabaja</span></div>
+              <div class="fact"><span>Tiempo libre</span><span>1 hora</span></div>
+              <div class="fact"><span>Transporte</span><span>$220 semanal</span></div>
+              <div class="fact"><span>Promedio</span><span>7.4</span></div>
+            </div>
+          </article>
+          <article class="data-card">
+            <h3>Mariana</h3>
+            <div class="facts">
+              <div class="fact"><span>Ingreso</span><span>$16,000</span></div>
+              <div class="fact"><span>Empleo familiar</span><span>Formal sin muchas prestaciones</span></div>
+              <div class="fact"><span>Vivienda</span><span>Rentada</span></div>
+              <div class="fact"><span>Internet/equipo</span><span>Fijo básico · celular propio</span></div>
+              <div class="fact"><span>Traslado</span><span>1 hora</span></div>
+              <div class="fact"><span>Estudia/trabaja</span><span>No trabaja</span></div>
+              <div class="fact"><span>Tiempo libre</span><span>2 horas</span></div>
+              <div class="fact"><span>Transporte</span><span>$140 semanal</span></div>
+              <div class="fact"><span>Promedio</span><span>8.2</span></div>
+            </div>
+          </article>
+          <article class="data-card">
+            <h3>Diego</h3>
+            <div class="facts">
+              <div class="fact"><span>Ingreso</span><span>$7,800</span></div>
+              <div class="fact"><span>Empleo familiar</span><span>Trabajo eventual</span></div>
+              <div class="fact"><span>Vivienda</span><span>Prestada con familiares</span></div>
+              <div class="fact"><span>Internet/equipo</span><span>Sin internet fijo · celular familiar</span></div>
+              <div class="fact"><span>Traslado</span><span>1 hora 40 minutos</span></div>
+              <div class="fact"><span>Estudia/trabaja</span><span>Sí trabaja</span></div>
+              <div class="fact"><span>Tiempo libre</span><span>45 minutos</span></div>
+              <div class="fact"><span>Transporte</span><span>$180 semanal</span></div>
+              <div class="fact"><span>Promedio</span><span>7.0</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparativa" aria-labelledby="comparativa-title">
+      <div class="section-head">
+        <h2 class="section-title" id="comparativa-title">Actividad 1. Tabla comparativa de análisis</h2>
+        <span class="section-badge">✓ Ventaja · ✗ Desventaja</span>
+      </div>
+      <div class="section-body">
+        <p class="hint">Toca cada casilla para cambiar entre vacío, ✓ y ✗. En celular, cada aspecto aparece como tarjeta.</p>
+
+        <div class="matrix-list" id="matrixBody" aria-label="Tabla comparativa de ventajas y desventajas">
+          <div class="matrix-header">
+            <span>Aspecto para comparar</span><span>Ana</span><span>Luis</span><span>Mariana</span><span>Diego</span>
+          </div>
+        </div>
+
+        <div class="summary-cards" aria-label="Resumen de marcas">
+          <div class="score-card"><strong>Ana</strong><div class="score-line"><span>✓ Ventajas</span><span id="anaGood">0</span></div><div class="score-line"><span>✗ Desventajas</span><span id="anaBad">0</span></div></div>
+          <div class="score-card"><strong>Luis</strong><div class="score-line"><span>✓ Ventajas</span><span id="luisGood">0</span></div><div class="score-line"><span>✗ Desventajas</span><span id="luisBad">0</span></div></div>
+          <div class="score-card"><strong>Mariana</strong><div class="score-line"><span>✓ Ventajas</span><span id="marianaGood">0</span></div><div class="score-line"><span>✗ Desventajas</span><span id="marianaBad">0</span></div></div>
+          <div class="score-card"><strong>Diego</strong><div class="score-line"><span>✓ Ventajas</span><span id="diegoGood">0</span></div><div class="score-line"><span>✗ Desventajas</span><span id="diegoBad">0</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="analisis" aria-labelledby="analisis-title">
+      <div class="section-head">
+        <h2 class="section-title" id="analisis-title">Actividad 2. Análisis de datos</h2>
+        <span class="section-badge">5 preguntas</span>
+      </div>
+      <div class="section-body">
+        <div class="questions">
+          <div class="question-card">
+            <label for="q1">1. ¿Quién tiene mejores condiciones económicas para estudiar?</label>
+            <textarea id="q1" placeholder="Escribe tu respuesta..."></textarea>
+            <div class="question-actions">
+              <button class="action mini" type="button" onclick="verificarRespuesta('q1')">Verificar respuesta</button>
+            </div>
+            <div class="answer-feedback" id="feedback-q1" role="status" aria-live="polite"></div>
+          </div>
+          <div class="question-card">
+            <label for="q2">2. ¿Quién enfrenta más obstáculos para estudiar?</label>
+            <textarea id="q2" placeholder="Escribe tu respuesta..."></textarea>
+            <div class="question-actions">
+              <button class="action mini" type="button" onclick="verificarRespuesta('q2')">Verificar respuesta</button>
+            </div>
+            <div class="answer-feedback" id="feedback-q2" role="status" aria-live="polite"></div>
+          </div>
+          <div class="question-card">
+            <label for="q3">3. ¿Qué relación observas entre ingreso familiar, tiempo libre y promedio escolar?</label>
+            <textarea id="q3" placeholder="Escribe tu respuesta..."></textarea>
+            <div class="question-actions">
+              <button class="action mini" type="button" onclick="verificarRespuesta('q3')">Verificar respuesta</button>
+            </div>
+            <div class="answer-feedback" id="feedback-q3" role="status" aria-live="polite"></div>
+          </div>
+          <div class="question-card">
+            <label for="q4">4. ¿El promedio escolar depende solamente del esfuerzo individual?</label>
+            <textarea id="q4" placeholder="Escribe tu respuesta..."></textarea>
+            <div class="question-actions">
+              <button class="action mini" type="button" onclick="verificarRespuesta('q4')">Verificar respuesta</button>
+            </div>
+            <div class="answer-feedback" id="feedback-q4" role="status" aria-live="polite"></div>
+          </div>
+          <div class="question-card">
+            <label>5. ¿Qué conceptos aparecen en el caso?</label>
+            <div class="concept-grid">
+              <label class="concept"><input type="checkbox" /> Clase social</label>
+              <label class="concept"><input type="checkbox" /> Ingreso</label>
+              <label class="concept"><input type="checkbox" /> Empleo</label>
+              <label class="concept"><input type="checkbox" /> Desigualdad</label>
+              <label class="concept"><input type="checkbox" /> Movilidad social</label>
+            </div>
+            <div class="question-actions">
+              <button class="action mini" type="button" onclick="verificarRespuesta('q5')">Verificar respuesta</button>
+            </div>
+            <div class="answer-feedback" id="feedback-q5" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculo" aria-labelledby="calculo-title">
+      <div class="section-head">
+        <h2 class="section-title" id="calculo-title">Actividad 3. Cálculo sencillo</h2>
+        <span class="section-badge">Transporte mensual</span>
+      </div>
+      <div class="section-body">
+        <p class="hint">Calcula cuánto gasta cada estudiante en transporte al mes.</p>
+        <div class="formula">Gasto mensual en transporte = gasto semanal en transporte × 4</div>
+
+        <div class="calc-grid" id="calcGrid">
+          <article class="calc-card" data-student="Ana" data-weekly="80" data-answer="320">
+            <div><span class="calc-label">Estudiante</span><span class="calc-value">Ana</span></div>
+            <div><span class="calc-label">Gasto semanal</span><span class="calc-value">$80</span></div>
+            <div><span class="calc-label">Operación</span><span class="calc-value">$80 × 4</span></div>
+            <div><span class="calc-label">Gasto mensual</span><input id="calcAna" type="text" inputmode="numeric" aria-label="Gasto mensual de Ana" /></div>
+            <div class="calc-feedback" id="calcFeedbackAna" role="status" aria-live="polite"></div>
+          </article>
+          <article class="calc-card" data-student="Luis" data-weekly="220" data-answer="880">
+            <div><span class="calc-label">Estudiante</span><span class="calc-value">Luis</span></div>
+            <div><span class="calc-label">Gasto semanal</span><span class="calc-value">$220</span></div>
+            <div><span class="calc-label">Operación</span><span class="calc-value">$220 × 4</span></div>
+            <div><span class="calc-label">Gasto mensual</span><input id="calcLuis" type="text" inputmode="numeric" aria-label="Gasto mensual de Luis" /></div>
+            <div class="calc-feedback" id="calcFeedbackLuis" role="status" aria-live="polite"></div>
+          </article>
+          <article class="calc-card" data-student="Mariana" data-weekly="140" data-answer="560">
+            <div><span class="calc-label">Estudiante</span><span class="calc-value">Mariana</span></div>
+            <div><span class="calc-label">Gasto semanal</span><span class="calc-value">$140</span></div>
+            <div><span class="calc-label">Operación</span><span class="calc-value">$140 × 4</span></div>
+            <div><span class="calc-label">Gasto mensual</span><input id="calcMariana" type="text" inputmode="numeric" aria-label="Gasto mensual de Mariana" /></div>
+            <div class="calc-feedback" id="calcFeedbackMariana" role="status" aria-live="polite"></div>
+          </article>
+          <article class="calc-card" data-student="Diego" data-weekly="180" data-answer="720">
+            <div><span class="calc-label">Estudiante</span><span class="calc-value">Diego</span></div>
+            <div><span class="calc-label">Gasto semanal</span><span class="calc-value">$180</span></div>
+            <div><span class="calc-label">Operación</span><span class="calc-value">$180 × 4</span></div>
+            <div><span class="calc-label">Gasto mensual</span><input id="calcDiego" type="text" inputmode="numeric" aria-label="Gasto mensual de Diego" /></div>
+            <div class="calc-feedback" id="calcFeedbackDiego" role="status" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <p class="status-text" id="calcStatus">Escribe los resultados y verifica si cada cálculo está correcto.</p>
+
+        <div class="btn-row">
+          <button class="action" type="button" onclick="verificarCalculos()">Verificar resultados</button>
+          <button class="action secondary" type="button" onclick="descargarResultados()">Descargar resultados</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">IFR · Introducción a las Ciencias Sociales · Unidad II</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const students = ["ana", "luis", "mariana", "diego"];
+    const studentLabels = { ana: "Ana", luis: "Luis", mariana: "Mariana", diego: "Diego" };
+    const states = ["—", "✓", "✗"];
+    const aspects = [
+      "Tiene ingreso familiar alto",
+      "Tiene empleo familiar estable",
+      "Vive en casa propia",
+      "Vive con pocas personas en casa",
+      "Tiene internet adecuado para estudiar",
+      "Tiene equipo propio para hacer tareas",
+      "Tiene poco tiempo de traslado",
+      "No trabaja además de estudiar",
+      "Tiene suficiente tiempo libre para estudiar",
+      "Gasta poco en transporte",
+      "Tiene promedio escolar alto"
+    ];
+
+    function buildMatrix() {
+      const matrixBody = document.getElementById("matrixBody");
+      aspects.forEach((aspect, rowIndex) => {
+        const row = document.createElement("div");
+        row.className = "matrix-row";
+        row.innerHTML = '<div class="aspect">' + aspect + '</div>';
+
+        const choiceGrid = document.createElement("div");
+        choiceGrid.className = "choice-grid";
+
+        students.forEach((student) => {
+          const button = document.createElement("button");
+          button.className = "toggle-cell";
+          button.type = "button";
+          button.textContent = "—";
+          button.dataset.student = student;
+          button.dataset.label = studentLabels[student];
+          button.dataset.row = String(rowIndex);
+          button.setAttribute("aria-label", studentLabels[student] + ": " + aspect);
+          button.addEventListener("click", () => toggleMark(button));
+          choiceGrid.appendChild(button);
+        });
+
+        row.appendChild(choiceGrid);
+        matrixBody.appendChild(row);
+      });
+    }
+
+    function toggleMark(button) {
+      const current = states.indexOf(button.textContent.trim());
+      const next = states[(current + 1) % states.length];
+      button.textContent = next;
+      button.classList.remove("good", "bad");
+      if (next === "✓") button.classList.add("good");
+      if (next === "✗") button.classList.add("bad");
+      updateCounts();
+    }
+
+    function updateCounts() {
+      students.forEach((student) => {
+        const buttons = document.querySelectorAll('.toggle-cell[data-student="' + student + '"]');
+        let good = 0;
+        let bad = 0;
+        buttons.forEach((button) => {
+          if (button.textContent === "✓") good += 1;
+          if (button.textContent === "✗") bad += 1;
+        });
+        document.getElementById(student + "Good").textContent = good;
+        document.getElementById(student + "Bad").textContent = bad;
+      });
+    }
+
+    function normalizeText(value) {
+      return value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function textHasAny(text, terms) {
+      return terms.some((term) => text.includes(term));
+    }
+
+    function countMatches(text, terms) {
+      return terms.reduce((total, term) => total + (text.includes(term) ? 1 : 0), 0);
+    }
+
+    function selectedConcepts() {
+      return Array.from(document.querySelectorAll(".concept input"))
+        .filter((input) => input.checked)
+        .map((input) => input.parentElement.textContent.trim());
+    }
+
+    function feedbackResult(type, message) {
+      const labels = {
+        correct: "Respuesta correcta",
+        close: "Respuesta cercana",
+        incorrect: "Respuesta incorrecta",
+        pending: "Respuesta pendiente"
+      };
+      return { type, title: labels[type], message };
+    }
+
+    function evaluarRespuesta(questionId) {
+      if (questionId === "q5") {
+        const selected = selectedConcepts();
+        if (selected.length === 0) {
+          return feedbackResult("pending", "Selecciona los conceptos que aparecen en el caso antes de verificar.");
+        }
+        if (selected.length === 5) {
+          return feedbackResult("correct", "Identificaste los cinco conceptos presentes: clase social, ingreso, empleo, desigualdad y movilidad social.");
+        }
+        if (selected.length >= 3) {
+          return feedbackResult("close", "Vas bien. Revisa si también aparecen ingreso, empleo, desigualdad, clase social y movilidad social.");
+        }
+        return feedbackResult("incorrect", "La selección todavía es insuficiente. Vuelve al caso y ubica los conceptos sociales y económicos visibles.");
+      }
+
+      const answer = normalizeText(document.getElementById(questionId).value);
+      if (!answer) {
+        return feedbackResult("pending", "Escribe una respuesta breve antes de verificar.");
+      }
+
+      if (questionId === "q1") {
+        const mentionsAna = answer.includes("ana");
+        const support = countMatches(answer, ["ingreso", "28000", "28,000", "formal", "prestaciones", "vivienda propia", "casa propia", "internet", "laptop", "30 minutos", "3.5", "promedio"]);
+        if (mentionsAna && support >= 2) {
+          return feedbackResult("correct", "La respuesta reconoce a Ana y la relaciona con ingreso alto, empleo formal, vivienda, internet, equipo propio o más tiempo de estudio.");
+        }
+        if (mentionsAna) {
+          return feedbackResult("close", "La respuesta apunta a Ana. Para completarla, explica qué datos económicos y escolares sostienen esa conclusión.");
+        }
+        return feedbackResult("incorrect", "Revisa los datos de ingreso, empleo familiar, vivienda, internet, equipo y tiempo disponible. La estudiante con mejores condiciones es Ana.");
+      }
+
+      if (questionId === "q2") {
+        const mentionsDiego = answer.includes("diego");
+        const obstacles = countMatches(answer, ["7800", "7,800", "eventual", "prestada", "familiares", "7", "sin internet", "celular de familiar", "traslado", "1 hora 40", "trabaja", "45 minutos", "poco tiempo"]);
+        if (mentionsDiego && obstacles >= 2) {
+          return feedbackResult("correct", "La respuesta identifica a Diego y usa datos del caso para explicar sus obstáculos económicos, tecnológicos y de tiempo.");
+        }
+        if (mentionsDiego || (answer.includes("luis") && answer.includes("diego"))) {
+          return feedbackResult("close", "La respuesta se acerca. Precisa por qué Diego concentra más obstáculos que los demás estudiantes.");
+        }
+        return feedbackResult("incorrect", "Compara ingreso, empleo, internet, equipo, traslado, trabajo y tiempo libre. Diego enfrenta más obstáculos.");
+      }
+
+      if (questionId === "q3") {
+        const hasIncome = textHasAny(answer, ["ingreso", "dinero", "economica", "economico", "recursos"]);
+        const hasTime = textHasAny(answer, ["tiempo libre", "horas libres", "estudiar", "trabaja", "traslado"]);
+        const hasGrade = textHasAny(answer, ["promedio", "calificacion", "rendimiento"]);
+        const hasRelation = textHasAny(answer, ["relacion", "influye", "afecta", "permite", "favorece", "limita", "condicion"]);
+        const score = [hasIncome, hasTime, hasGrade, hasRelation].filter(Boolean).length;
+        if (score >= 4) {
+          return feedbackResult("correct", "La respuesta relaciona ingreso, tiempo disponible y promedio escolar como condiciones que pueden facilitar o limitar el estudio.");
+        }
+        if (score >= 2) {
+          return feedbackResult("close", "La idea va en buen camino. Falta unir con más claridad ingreso familiar, tiempo libre y promedio escolar.");
+        }
+        return feedbackResult("incorrect", "La respuesta debe explicar cómo los recursos económicos y el tiempo disponible influyen en las condiciones para estudiar y en el promedio.");
+      }
+
+      if (questionId === "q4") {
+        const saysNo = textHasAny(answer, ["no depende", "no solo", "no solamente", "no depende solamente", "no depende solo"]) || answer.split(/\W+/).includes("no");
+        const context = countMatches(answer, ["ingreso", "desigualdad", "condiciones", "familia", "trabajo", "tiempo", "internet", "equipo", "traslado", "recursos"]);
+        const saysOnlyEffort = textHasAny(answer, ["si depende", "solo del esfuerzo", "solamente del esfuerzo"]);
+        if (saysNo && context >= 2) {
+          return feedbackResult("correct", "La respuesta reconoce que el esfuerzo importa, pero también influyen condiciones familiares, económicas, tecnológicas y de tiempo.");
+        }
+        if (saysNo && !saysOnlyEffort) {
+          return feedbackResult("close", "La respuesta es cercana. Agrega ejemplos del caso para mostrar qué condiciones influyen además del esfuerzo.");
+        }
+        return feedbackResult("incorrect", "El promedio no depende solamente del esfuerzo individual. También intervienen recursos, tiempo, traslado, empleo e internet.");
+      }
+
+      return feedbackResult("pending", "No se encontró una rúbrica para esta pregunta.");
+    }
+
+    function verificarRespuesta(questionId) {
+      const result = evaluarRespuesta(questionId);
+      const feedback = document.getElementById("feedback-" + questionId);
+      feedback.className = "answer-feedback show " + result.type;
+      feedback.innerHTML = "<strong>" + result.title + "</strong><span>" + result.message + "</span>";
+    }
+
+    function numberFromInput(value) {
+      const cleaned = value.replace(/[^0-9.]/g, "");
+      return Number(cleaned);
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function setCalcFeedback(card, type, title, message) {
+      const feedback = card.querySelector(".calc-feedback");
+      card.classList.remove("correct", "incorrect", "pending");
+      card.classList.add(type);
+      feedback.className = "calc-feedback show " + type;
+      feedback.innerHTML = "<strong>" + title + "</strong><span>" + message + "</span>";
+    }
+
+    function evaluarCalculoCard(card) {
+      const input = card.querySelector("input");
+      const student = card.dataset.student;
+      const weekly = Number(card.dataset.weekly);
+      const answer = Number(card.dataset.answer);
+      const value = numberFromInput(input.value);
+
+      if (!input.value.trim()) {
+        setCalcFeedback(card, "pending", "Cálculo pendiente", "Escribe el gasto mensual de " + student + " antes de verificar.");
+        return "pending";
+      }
+
+      if (value === answer) {
+        setCalcFeedback(card, "correct", "Cálculo correcto", student + ": " + money(weekly) + " × 4 = " + money(answer) + ".");
+        return "correct";
+      }
+
+      if (value === weekly) {
+        setCalcFeedback(card, "incorrect", "Cálculo incorrecto", "Escribiste el gasto semanal. Falta multiplicarlo por 4 para obtener el gasto mensual.");
+        return "incorrect";
+      }
+
+      setCalcFeedback(card, "incorrect", "Cálculo incorrecto", "Revisa la operación: " + money(weekly) + " × 4. El resultado debe representar cuatro semanas.");
+      return "incorrect";
+    }
+
+    function verificarCalculos() {
+      const cards = document.querySelectorAll(".calc-card");
+      let correct = 0;
+      let incorrect = 0;
+      let pending = 0;
+      cards.forEach((card) => {
+        const result = evaluarCalculoCard(card);
+        if (result === "correct") {
+          correct += 1;
+        }
+        if (result === "incorrect") incorrect += 1;
+        if (result === "pending") pending += 1;
+      });
+
+      if (correct === 4) {
+        document.getElementById("calcStatus").textContent = "Resultados correctos: 4 de 4. Todos los cálculos están bien.";
+        return;
+      }
+
+      if (pending > 0) {
+        const pendingText = pending === 1 ? "Falta 1 por responder." : "Faltan " + pending + " por responder.";
+        document.getElementById("calcStatus").textContent = "Resultados correctos: " + correct + " de 4. " + pendingText;
+        return;
+      }
+
+      const markedText = incorrect === 1 ? "1 cálculo marcado" : incorrect + " cálculos marcados";
+      document.getElementById("calcStatus").textContent = "Resultados correctos: " + correct + " de 4. Revisa " + markedText + ".";
+    }
+
+    function setupCalcFeedback() {
+      document.querySelectorAll(".calc-card input").forEach((input) => {
+        input.addEventListener("change", () => evaluarCalculoCard(input.closest(".calc-card")));
+      });
+    }
+
+    function canvasTextLines(ctx, text, maxWidth) {
+      const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
+      const lines = [];
+      let current = "";
+
+      words.forEach((word) => {
+        const test = current ? current + " " + word : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+
+      if (current) lines.push(current);
+      return lines.length ? lines : [""];
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const lines = canvasTextLines(ctx, text, maxWidth);
+      lines.forEach((line, index) => ctx.fillText(line, x, y + index * lineHeight));
+      return y + lines.length * lineHeight;
+    }
+
+    function crearCanvasResultados() {
+      verificarCalculos();
+
+      const width = 1400;
+      const margin = 70;
+      const lineHeight = 30;
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const rows = [];
+      const push = (type, text, options = {}) => rows.push({ type, text, ...options });
+
+      push("title", "Instituto Fernando Ramírez");
+      push("subtitle", "Actividad interactiva · Introducción a las Ciencias Sociales · Unidad II");
+      push("heading", "Resultados de actividades");
+      push("small", "Radiografía social y económica de estudiantes del mismo bachillerato");
+
+      push("section", "Actividad 1. Tabla comparativa de análisis");
+      students.forEach((student) => {
+        push("line", studentLabels[student] + ": " + document.getElementById(student + "Good").textContent + " ventajas · " + document.getElementById(student + "Bad").textContent + " desventajas");
+      });
+      aspects.forEach((aspect, index) => {
+        const marks = students.map((student) => {
+          const button = document.querySelector('.toggle-cell[data-student="' + student + '"][data-row="' + index + '"]');
+          return studentLabels[student] + " " + (button ? button.textContent.trim() : "—");
+        }).join(" · ");
+        push("small", aspect + ": " + marks);
+      });
+
+      push("section", "Actividad 2. Análisis de datos");
+      ["q1", "q2", "q3", "q4"].forEach((id) => {
+        const card = document.getElementById(id).closest(".question-card");
+        const question = card.querySelector("label").textContent.trim();
+        const answer = document.getElementById(id).value.trim() || "Sin respuesta";
+        const feedback = document.getElementById("feedback-" + id).innerText.trim() || "Sin verificar";
+        push("line", question);
+        push("small", "Respuesta: " + answer, { indent: 22 });
+        push("small", "Verificación: " + feedback, { indent: 22 });
+      });
+      const selected = selectedConcepts();
+      const q5Feedback = document.getElementById("feedback-q5").innerText.trim() || "Sin verificar";
+      push("line", "5. ¿Qué conceptos aparecen en el caso?");
+      push("small", "Conceptos seleccionados: " + (selected.length ? selected.join(", ") : "Sin selección"), { indent: 22 });
+      push("small", "Verificación: " + q5Feedback, { indent: 22 });
+
+      push("section", "Actividad 3. Cálculo sencillo");
+      document.querySelectorAll(".calc-card").forEach((card) => {
+        const input = card.querySelector("input");
+        const feedback = card.querySelector(".calc-feedback").innerText.trim() || "Sin verificar";
+        push("line", card.dataset.student + ": gasto semanal " + money(Number(card.dataset.weekly)) + " × 4 · respuesta del alumno: " + (input.value.trim() || "Sin respuesta"));
+        push("small", "Verificación: " + feedback, { indent: 22 });
+      });
+      push("line", document.getElementById("calcStatus").textContent);
+
+      ctx.font = "28px Plus Jakarta Sans, Arial, sans-serif";
+      let height = margin * 2 + 80;
+      rows.forEach((row) => {
+        const fontSize = row.type === "title" ? 38 : row.type === "heading" ? 34 : row.type === "section" ? 30 : row.type === "subtitle" ? 24 : 22;
+        ctx.font = fontSize + "px Plus Jakarta Sans, Arial, sans-serif";
+        const maxWidth = width - margin * 2 - (row.indent || 0);
+        height += canvasTextLines(ctx, row.text, maxWidth).length * (row.type === "small" ? 26 : lineHeight) + (row.type === "section" ? 28 : 12);
+      });
+
+      canvas.width = width;
+      canvas.height = height;
+
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = "#14143A";
+      ctx.fillRect(0, 0, width, 150);
+      ctx.fillStyle = "#2CE51E";
+      ctx.fillRect(0, 148, width, 6);
+
+      let y = 70;
+      rows.forEach((row) => {
+        const indent = row.indent || 0;
+        if (row.type === "title") {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "800 38px Plus Jakarta Sans, Arial, sans-serif";
+          y = drawWrappedText(ctx, row.text, margin, y, width - margin * 2, 42) + 10;
+          return;
+        }
+        if (row.type === "subtitle") {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "600 24px Plus Jakarta Sans, Arial, sans-serif";
+          y = drawWrappedText(ctx, row.text, margin, y, width - margin * 2, 32) + 46;
+          return;
+        }
+        if (row.type === "heading") {
+          ctx.fillStyle = "#1C1E5A";
+          ctx.font = "800 34px Plus Jakarta Sans, Arial, sans-serif";
+          y = drawWrappedText(ctx, row.text, margin, y, width - margin * 2, 40) + 18;
+          return;
+        }
+        if (row.type === "section") {
+          y += 10;
+          ctx.fillStyle = "#1C1E5A";
+          ctx.font = "800 30px Plus Jakarta Sans, Arial, sans-serif";
+          y = drawWrappedText(ctx, row.text, margin, y, width - margin * 2, 36) + 18;
+          return;
+        }
+        if (row.type === "small") {
+          ctx.fillStyle = "#334155";
+          ctx.font = "500 22px Plus Jakarta Sans, Arial, sans-serif";
+          y = drawWrappedText(ctx, row.text, margin + indent, y, width - margin * 2 - indent, 28) + 8;
+          return;
+        }
+
+        ctx.fillStyle = "#14143A";
+        ctx.font = "700 23px Plus Jakarta Sans, Arial, sans-serif";
+        y = drawWrappedText(ctx, row.text, margin + indent, y, width - margin * 2 - indent, 30) + 10;
+      });
+
+      return canvas;
+    }
+
+    function descargarResultados() {
+      const canvas = crearCanvasResultados();
+      const link = document.createElement("a");
+      link.download = "resultados_actividad_ciencias_sociales_ifr.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Resultados descargados en PNG.");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(window.__toastTimer);
+      window.__toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    buildMatrix();
+    updateCounts();
+    setupCalcFeedback();
+  </script>
+</body>
+</html>

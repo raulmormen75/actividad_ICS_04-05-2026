@@ -1,0 +1,10 @@
+.playwright-mcp/
+.vercel/
+node_modules/
+dist/
+build/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
