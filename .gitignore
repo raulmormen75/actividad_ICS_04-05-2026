@@ -8,3 +8,10 @@ build/
 *.bak
 Thumbs.db
 Desktop.ini
+
+# Materiales fuente locales no necesarios para el despliegue estático
+Plantilla_General_Material_Clase.html
+Unidad_II_Material_Clase.html
+Introducción a las Ciencias Sociales_Unidad II.txt
+actividad_ifr_ciencias_sociales_unidad_ii_tema_1.html
+escudo.png
